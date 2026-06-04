@@ -1,0 +1,17 @@
+[Unit]
+Description=Cashbacker Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cashbacker
+EnvironmentFile=/opt/cashbacker/.env
+ExecStart=/opt/cashbacker/.venv/bin/python /opt/cashbacker/main.py
+Restart=always
+RestartSec=5
+User=cashbacker
+Group=cashbacker
+
+[Install]
+WantedBy=multi-user.target
